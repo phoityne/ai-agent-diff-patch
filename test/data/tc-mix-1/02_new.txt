@@ -1,0 +1,7 @@
+apple
+mango
+cherry
+elderberry
+fig
+kiwi
+grape

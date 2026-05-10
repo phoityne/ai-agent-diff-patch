@@ -1,0 +1,16 @@
+apple
+blueberry
+blackberry
+cherry
+date
+fig
+grape
+guava
+honeydew
+honeydew2
+jackfruit
+lemon
+persimmon
+quince
+orange
+papaya

@@ -1,0 +1,12 @@
+apple
+banana
+mango
+cherry
+date
+kiwi
+lemon
+elderberry
+fig
+nectarine
+orange
+grape

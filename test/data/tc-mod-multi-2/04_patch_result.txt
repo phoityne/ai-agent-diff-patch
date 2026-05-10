@@ -1,0 +1,8 @@
+apple
+kiwi
+lemon
+cherry
+date
+nectarine
+orange
+grape

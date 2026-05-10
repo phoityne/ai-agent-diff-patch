@@ -1,0 +1,8 @@
+apple
+banana
+mango
+cherry
+date
+kiwi
+lemon
+elderberry

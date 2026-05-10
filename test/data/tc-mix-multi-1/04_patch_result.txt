@@ -1,0 +1,10 @@
+apple
+kiwi
+lemon
+cherry
+date
+fig
+grape
+nectarine
+orange
+honeydew

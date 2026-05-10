@@ -1,0 +1,7 @@
+apple
+mango
+cherry
+date
+kiwi
+fig
+lemon

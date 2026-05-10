@@ -1,0 +1,8 @@
+@@ -1,5 +1,7 @@
+ apple
++mango
+ banana
+ cherry
+ date
++kiwi
+ elderberry
