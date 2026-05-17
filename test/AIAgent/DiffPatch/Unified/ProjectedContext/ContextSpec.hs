@@ -753,22 +753,22 @@ spec = do
           Left (InvalidPatch _) -> True
           _                     -> False
 
-    -- AHF-06: 誤適用防止テスト
-    -- 類似コンテキストが複数存在するソースで、正しい位置にのみ適用されること。
+    -- AHF-06: Misapplication Prevention Test
+    -- Ensure the patch is applied only at the correct position in a source where multiple similar contexts exist.
     it "AHF-06: similar contexts exist, patch applies only at correct position" $
-      let -- ソース: 同じパターンが2箇所に存在する (行1-3 と 行8-10)
+      let -- Source: The same pattern exists in two places (lines 1-3 and lines 8-10)
           dupSrc = [ "alpha", "beta", "gamma"   -- lines 1-3 (target group A)
                    , "delta", "epsilon", "zeta" -- lines 4-6
                    , "eta"                      -- line 7
                    , "alpha", "beta", "gamma"   -- lines 8-10 (target group B, same as A)
                    , "theta"                    -- line 11
                    ]
-          -- hunk: 1行目の "beta" を "BETA" に変更。oldStart=2 は正しい位置
+          -- hunk: Changes "beta" on line 2 to "BETA". oldStart=2 is the correct position.
           hunkA = Hunk { _oldStartHunk = 2, _oldCountHunk = 1
                        , _newStartHunk = 2, _newCountHunk = 1
                        , _linesHunk = [ Line Removed "beta", Line Added "BETA" ]
                        }
-          -- 正しい適用: 行2 (group A) の beta だけが変更される
+          -- Correct application: Only the "beta" in line 2 (group A) should be changed.
           expectedA = [ "alpha", "BETA", "gamma"
                       , "delta", "epsilon", "zeta"
                       , "eta"
@@ -777,8 +777,8 @@ spec = do
                       ]
       in applyHunkFuzzy 1 dupSrc hunkA `shouldBe` Right expectedA
 
-    -- AHF-07: Fuzzy探索範囲拡大有効性テスト (_FUZZY_RANGE=5)
-    -- ドリフト4行・5行のケースが吸収されること。
+    -- AHF-07: Fuzzy Search Range Expansion Effectiveness Test (_FUZZY_RANGE=5)
+    -- Ensure that cases with a drift of 4 or 5 lines are properly handled/absorbed.
     it "AHF-07: drift of 4 lines absorbed by _FUZZY_RANGE=5" $
       let longSrc = [ "pad1", "pad2", "pad3", "pad4"  -- lines 1-4 (padding)
                     , "ctx2", "old", "ctx4"            -- lines 5-7 (actual target)
