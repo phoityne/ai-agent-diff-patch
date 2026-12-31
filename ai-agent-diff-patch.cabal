@@ -45,10 +45,10 @@ library
       , AIAgent.DiffPatch.Unified.Interface.StdIO
 
     build-depends:
-        base              ^>=4.18.0.0
+        base              >=4.18 && <4.23
       , text
       , bytestring
-      , megaparsec        ^>=9.7
+      , megaparsec        >=9.7 && <9.9
       , vector
       , array
       , lens
@@ -68,7 +68,7 @@ executable aa-diff
     other-modules:    Paths_ai_agent_diff_patch
     autogen-modules:  Paths_ai_agent_diff_patch
     build-depends:
-        base                 ^>=4.18.0.0
+        base                 >=4.18 && <4.23
       , text
       , bytestring
       , optparse-applicative
@@ -83,7 +83,7 @@ executable aa-patch
     other-modules:    Paths_ai_agent_diff_patch
     autogen-modules:  Paths_ai_agent_diff_patch
     build-depends:
-        base                 ^>=4.18.0.0
+        base                 >=4.18 && <4.23
       , text
       , bytestring
       , optparse-applicative
@@ -103,7 +103,7 @@ test-suite ai-agent-diff-patch-test
       , AIAgent.DiffPatch.Unified.UnifiedSpec
 
     build-depends:
-        base         ^>=4.18.0.0
+        base         >=4.18 && <4.23
       , text
       , bytestring
       , hspec
